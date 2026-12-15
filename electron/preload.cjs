@@ -7,7 +7,7 @@ const gptImageApi = {
   saveImage: (input) => ipcRenderer.invoke("network:save-image", input),
 };
 
-contextBridge.exposeInMainWorld("jbb", {
+contextBridge.exposeInMainWorld("a6api", {
   window: {
     minimize: () => ipcRenderer.invoke("window:minimize"),
     toggleMaximize: () => ipcRenderer.invoke("window:toggle-maximize"),

@@ -240,7 +240,7 @@ function createInspirationService({ dataRoot, logsRoot, onEvent, sources = SOURC
     const abort = () => requestController.abort();
     signal?.addEventListener("abort", abort, { once: true });
     try {
-      const response = await fetch(assertAllowed(url), { signal: requestController.signal, headers: { "User-Agent": "Mozilla/5.0 JBBimg/0.3 InspirationSync", Accept: "text/html,application/xhtml+xml,application/json", ...headers } });
+      const response = await fetch(assertAllowed(url), { signal: requestController.signal, headers: { "User-Agent": "Mozilla/5.0 A6img/0.3 InspirationSync", Accept: "text/html,application/xhtml+xml,application/json", ...headers } });
       if (!response.ok) {
         const error = new Error(`HTTP ${response.status}`);
         error.status = response.status;

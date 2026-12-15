@@ -124,7 +124,7 @@
 
   function createSession(options = {}) {
     const actions = options.actions || global.CanvasAssistantActions;
-    const ui = options.ui || global.JBBCanvasAssistantUI;
+    const ui = options.ui || global.A6APICanvasAssistantUI;
     const adapter = options.adapter;
     if (!actions?.requestAssistantPlan || !actions?.executePlan) throw new Error("画布助手操作引擎未加载");
     if (!ui?.mount) throw new Error("画布助手界面模块未加载");
@@ -348,5 +348,5 @@
     });
   }
 
-  global.JBBCanvasAssistantBridge = Object.freeze({ createSession });
+  global.A6APICanvasAssistantBridge = Object.freeze({ createSession });
 })(window);

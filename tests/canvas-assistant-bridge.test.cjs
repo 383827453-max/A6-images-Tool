@@ -48,7 +48,7 @@ async function main() {
       return { plan: { reply: "计划已修复", operations: [], requiresConfirmation: false }, summary: "无操作" };
     }
   };
-  const planningSession = global.JBBCanvasAssistantBridge.createSession({
+  const planningSession = global.A6APICanvasAssistantBridge.createSession({
     actions: planningActions,
     ui: planningHarness.ui,
     adapter: {
@@ -90,7 +90,7 @@ async function main() {
       { type: "create_generate", args: {} }
     ]
   };
-  const completedSession = global.JBBCanvasAssistantBridge.createSession({
+  const completedSession = global.A6APICanvasAssistantBridge.createSession({
     actions: {
       summarizePlan: () => "新建提示词节点、新建生图节点",
       requestAssistantPlan: async () => ({ plan: completedPlan, summary: "创建节点" }),
@@ -121,7 +121,7 @@ async function main() {
       { type: "submit_generation", args: { nodeId: "$new-gen" } }
     ]
   };
-  const newSubmissionSession = global.JBBCanvasAssistantBridge.createSession({
+  const newSubmissionSession = global.A6APICanvasAssistantBridge.createSession({
     actions: {
       summarizePlan: () => "创建并提交新生图节点",
       requestAssistantPlan: async () => ({ plan: newSubmissionPlan, summary: "创建并提交新生图节点" }),
@@ -149,7 +149,7 @@ async function main() {
       { type: "submit_generation", args: { nodeId: "existing-gen" } }
     ]
   };
-  const mixedSubmissionSession = global.JBBCanvasAssistantBridge.createSession({
+  const mixedSubmissionSession = global.A6APICanvasAssistantBridge.createSession({
     actions: {
       summarizePlan: () => "提交新旧生图节点",
       requestAssistantPlan: async () => ({ plan: mixedSubmissionPlan, summary: "提交新旧生图节点" }),
@@ -173,7 +173,7 @@ async function main() {
     requiresConfirmation: false,
     operations: [{ type: "submit_generation", args: { nodeId: "existing-gen" } }]
   };
-  const reusedSession = global.JBBCanvasAssistantBridge.createSession({
+  const reusedSession = global.A6APICanvasAssistantBridge.createSession({
     actions: {
       summarizePlan: () => "提交生图任务",
       requestAssistantPlan: async () => ({ plan: reusedPlan, summary: "提交生图任务" }),
@@ -197,7 +197,7 @@ async function main() {
     requiresConfirmation: false,
     operations: [{ type: "submit_generation", args: { nodeId: "gen-1" } }]
   };
-  const submissionSession = global.JBBCanvasAssistantBridge.createSession({
+  const submissionSession = global.A6APICanvasAssistantBridge.createSession({
     actions: {
       summarizePlan: () => "提交生图任务",
       requestAssistantPlan: async () => ({ plan: submissionPlan, summary: "提交生图任务" }),

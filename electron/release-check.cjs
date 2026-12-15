@@ -1,7 +1,7 @@
-const RELEASE_METADATA_URL = "https://raw.githubusercontent.com/xiao9633609-commits/JBB-images-Tool/main/latest-version.json";
-const RELEASES_URL = "https://github.com/xiao9633609-commits/JBB-images-Tool/releases/latest";
-const RELEASE_TAG_PREFIX = "https://github.com/xiao9633609-commits/JBB-images-Tool/releases/tag/";
-const ALLOWED_DOWNLOAD_PREFIX = "https://github.com/xiao9633609-commits/JBB-images-Tool/releases/download/";
+const RELEASE_METADATA_URL = "https://raw.githubusercontent.com/383827453-max/A6-images-Tool/main/latest-version.json";
+const RELEASES_URL = "https://github.com/383827453-max/A6-images-Tool/releases/latest";
+const RELEASE_TAG_PREFIX = "https://github.com/383827453-max/A6-images-Tool/releases/tag/";
+const ALLOWED_DOWNLOAD_PREFIX = "https://github.com/383827453-max/A6-images-Tool/releases/download/";
 
 function normalizeVersion(value) {
   const match = String(value || "").trim().match(/(?:^|[^0-9])(\d+(?:\.\d+){1,3})(?:[^0-9]|$)/);
@@ -64,7 +64,7 @@ function buildReleaseResult({ currentVersion, latestVersion, releaseName, publis
     currentVersion: normalizedCurrentVersion,
     latestVersion: normalizedLatestVersion,
     updateAvailable: compareVersions(normalizedLatestVersion, normalizedCurrentVersion) > 0,
-    releaseName: String(releaseName || `JBBimg ${normalizedLatestVersion}`),
+    releaseName: String(releaseName || `A6img ${normalizedLatestVersion}`),
     publishedAt: String(publishedAt || ""),
     releaseUrl: isAllowedReleaseUrl(releaseUrl) ? String(releaseUrl) : RELEASES_URL,
     installer: installer || null,
@@ -94,7 +94,7 @@ function parseReleaseMetadata(metadata, currentVersion, platform = process.platf
 
 function parseReleasePage({ url, html = "" }, currentVersion, platform = process.platform) {
   const pageSource = String(html);
-  const tagMatch = pageSource.match(/\/xiao9633609-commits\/JBB-images-Tool\/releases\/tag\/v?(\d+(?:\.\d+){1,3})/i);
+  const tagMatch = pageSource.match(/\/383827453-max\/A6-images-Tool\/releases\/tag\/v?(\d+(?:\.\d+){1,3})/i);
   const latestVersion = normalizeVersion(tagMatch?.[1] || url);
   if (latestVersion === "0.0.0") throw new Error("GitHub Release 页面未提供有效版本号");
   const releaseUrl = tagMatch
@@ -102,7 +102,7 @@ function parseReleasePage({ url, html = "" }, currentVersion, platform = process
     : (isAllowedReleaseUrl(url) ? String(url) : RELEASES_URL);
 
   const escapedVersion = latestVersion.replace(/\./g, "\\.");
-  const installerMatch = pageSource.match(new RegExp(`JBBimg-(?:Setup|Installer)-${escapedVersion}-x64\\.exe`, "i"));
+  const installerMatch = pageSource.match(new RegExp(`A6img-(?:Setup|Installer)-${escapedVersion}-x64\\.exe`, "i"));
   const installerName = installerMatch?.[0] || "";
   const installerUrl = installerName ? `${ALLOWED_DOWNLOAD_PREFIX}v${latestVersion}/${installerName}` : "";
 
@@ -129,7 +129,7 @@ async function fetchStaticMetadata({ fetchImpl, currentVersion, timeoutMs, platf
   const response = await fetchWithTimeout(fetchImpl, RELEASE_METADATA_URL, {
     headers: {
       Accept: "application/json",
-      "User-Agent": `JBBimg/${normalizeVersion(currentVersion)}`
+      "User-Agent": `A6img/${normalizeVersion(currentVersion)}`
     },
     cache: "no-store"
   }, timeoutMs);
@@ -145,7 +145,7 @@ async function fetchReleasePage({ fetchImpl, currentVersion, timeoutMs, platform
   const response = await fetchWithTimeout(fetchImpl, RELEASES_URL, {
     headers: {
       Accept: "text/html",
-      "User-Agent": `JBBimg/${normalizeVersion(currentVersion)}`
+      "User-Agent": `A6img/${normalizeVersion(currentVersion)}`
     },
     cache: "no-store",
     redirect: "follow"

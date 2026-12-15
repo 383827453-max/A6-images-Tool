@@ -15,7 +15,7 @@ const seedProjectId = "project_default";
 const configStatusLabels = { configured: "已配置", unconfigured: "未配置", invalid: "异常配置" };
 const defaultImageModels = ["gpt-image-2", "banana-vision", "grok-image"];
 const defaultSettingsDraft = {
-  apiBaseUrl: "金贝贝",
+  apiBaseUrl: "A6api站",
   apiMode: "compatible",
   apiKey: "",
   background: "auto",
@@ -29,7 +29,7 @@ const defaultSettingsDraft = {
 function createSettingsDraft(settings = {}, connection = {}) {
   return {
     ...defaultSettingsDraft,
-    apiBaseUrl: connection.baseUrl || settings.apiBaseUrl || "金贝贝",
+    apiBaseUrl: connection.baseUrl || settings.apiBaseUrl || "A6api站",
     apiMode: settings.apiMode || "compatible",
     background: settings.background || "auto",
     moderation: settings.moderation || "auto",
@@ -93,7 +93,7 @@ function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    window.jbb?.window?.getState?.().then((state) => setMaximized(Boolean(state?.maximized))).catch(() => {});
+    window.a6api?.window?.getState?.().then((state) => setMaximized(Boolean(state?.maximized))).catch(() => {});
   }, [theme]);
 
   useEffect(() => {
@@ -105,14 +105,14 @@ function App() {
       document.documentElement.dataset.density = compact ? "compact" : "comfortable";
     };
     applyDensity();
-    window.jbb?.window?.getMetrics?.().then(applyDensity).catch(() => {});
-    window.jbb?.window?.onMetrics?.(applyDensity);
+    window.a6api?.window?.getMetrics?.().then(applyDensity).catch(() => {});
+    window.a6api?.window?.onMetrics?.(applyDensity);
     window.addEventListener("resize", applyDensity, { passive: true });
     return () => window.removeEventListener("resize", applyDensity);
   }, []);
 
   useEffect(() => {
-    const readJson = window.jbb?.storage?.readJson;
+    const readJson = window.a6api?.storage?.readJson;
     if (!readJson) {
       const fallbackProject = createDefaultProject();
       setProjects([fallbackProject]);
@@ -122,7 +122,7 @@ function App() {
       setSettingsReady(true);
       return undefined;
     }
-    const connectionPromise = window.jbb?.settings?.getConnection?.() || Promise.resolve({ baseUrl: "", apiKeyConfigured: false });
+    const connectionPromise = window.a6api?.settings?.getConnection?.() || Promise.resolve({ baseUrl: "", apiKeyConfigured: false });
     Promise.all([
       readJson("projects.json", { schemaVersion: 1, projects: [] }),
       readJson("tasks.json", { schemaVersion: 1, tasks: [] }),
@@ -166,13 +166,13 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (!projectsReady || !window.jbb?.storage?.writeJson) return;
-    window.jbb.storage.writeJson("projects.json", { schemaVersion: 1, projects }).catch(() => {});
+    if (!projectsReady || !window.a6api?.storage?.writeJson) return;
+    window.a6api.storage.writeJson("projects.json", { schemaVersion: 1, projects }).catch(() => {});
   }, [projects, projectsReady]);
 
   useEffect(() => {
-    if (!tasksReady || !window.jbb?.storage?.writeJson) return;
-    window.jbb.storage.writeJson("tasks.json", { schemaVersion: 1, tasks }).catch(() => {});
+    if (!tasksReady || !window.a6api?.storage?.writeJson) return;
+    window.a6api.storage.writeJson("tasks.json", { schemaVersion: 1, tasks }).catch(() => {});
   }, [tasks, tasksReady]);
 
   const activeProject = useMemo(() => projects.find((project) => project.id === activeProjectId) || projects[0] || null, [projects, activeProjectId]);
@@ -306,12 +306,12 @@ function App() {
       configStatus: nextStatus,
     };
     try {
-      const writeSettings = window.jbb?.storage?.writeJson?.("settings.json", snapshot) || Promise.resolve();
-      const writeConnection = window.jbb?.settings?.saveConnection?.({ baseUrl: endpoint, apiMode: settingsDraft.apiMode, apiKey: settingsDraft.apiKey }) || Promise.resolve({ baseUrl: endpoint, apiKeyConfigured: nextKeyConfigured });
+      const writeSettings = window.a6api?.storage?.writeJson?.("settings.json", snapshot) || Promise.resolve();
+      const writeConnection = window.a6api?.settings?.saveConnection?.({ baseUrl: endpoint, apiMode: settingsDraft.apiMode, apiKey: settingsDraft.apiKey }) || Promise.resolve({ baseUrl: endpoint, apiKeyConfigured: nextKeyConfigured });
       const [, savedConnection] = await Promise.all([writeSettings, writeConnection]);
       setApiKeyConfigured(Boolean(savedConnection?.apiKeyConfigured ?? nextKeyConfigured));
       setConfigStatus(nextStatus);
-      setSettingsDraft((current) => ({ ...current, apiBaseUrl: savedConnection?.baseUrl || endpoint || "金贝贝", apiKey: "" }));
+      setSettingsDraft((current) => ({ ...current, apiBaseUrl: savedConnection?.baseUrl || endpoint || "A6api站", apiKey: "" }));
       setSettingsOpen(false);
       showNotice("连接与高级设置已保存");
     } catch (error) {
@@ -323,7 +323,7 @@ function App() {
 
   async function clearSettings() {
     try {
-      await window.jbb?.settings?.clearLocal?.();
+      await window.a6api?.settings?.clearLocal?.();
       setSettingsDraft(defaultSettingsDraft);
       setApiKeyConfigured(false);
       setConfigStatus("unconfigured");
@@ -339,15 +339,15 @@ function App() {
     <div className="app-shell">
       <header className="titlebar">
         <div className="brand drag-region">
-          <img className="brand-mark" src="/jbb-icon.png" alt="金贝贝生图工具" />
-          <div><strong>金贝贝生图工具</strong><span>JBBIMG · 0.2</span></div>
+          <img className="brand-mark" src="/a6api-icon.png" alt="A6api站生图工具" />
+          <div><strong>A6api站生图工具</strong><span>A6img · 0.2</span></div>
         </div>
         <div className="titlebar-context drag-region"><span className="status-dot" />{isGenerating ? "正在处理生成任务" : "本地工作台"}</div>
         <div className="window-actions no-drag">
           <button className="icon-btn" title="设置" onClick={() => setSettingsOpen(true)}><Settings2 size={16} /></button>
-          <button className="icon-btn" title="最小化" onClick={() => window.jbb?.window?.minimize?.()}><Minus size={16} /></button>
-          <button className="icon-btn" title={maximized ? "还原" : "最大化"} onClick={async () => { const state = await window.jbb?.window?.toggleMaximize?.(); setMaximized(Boolean(state?.maximized)); }}><Maximize2 size={15} /></button>
-          <button className="icon-btn close" title="关闭" onClick={() => window.jbb?.window?.close?.()}><X size={16} /></button>
+          <button className="icon-btn" title="最小化" onClick={() => window.a6api?.window?.minimize?.()}><Minus size={16} /></button>
+          <button className="icon-btn" title={maximized ? "还原" : "最大化"} onClick={async () => { const state = await window.a6api?.window?.toggleMaximize?.(); setMaximized(Boolean(state?.maximized)); }}><Maximize2 size={15} /></button>
+          <button className="icon-btn close" title="关闭" onClick={() => window.a6api?.window?.close?.()}><X size={16} /></button>
         </div>
       </header>
 
@@ -373,7 +373,7 @@ function App() {
 
         <main className="main-area">
           <div className="page-head">
-            <div><div className="eyebrow">IMAGE GENERATION SYSTEM / JBBIMG 0.2</div><h1>{activeView === "workbench" ? (activeProject?.name || "默认项目") : activeView === "angle" ? "视角工具" : "4K 高清修复工具"}</h1><p>{activeView === "workbench" ? "当前项目的结果自动保存在本地。" : activeView === "angle" ? "在当前项目中组织多视角生成任务。" : "从当前项目选择图片，创建高清修复任务。"}</p></div>
+            <div><div className="eyebrow">IMAGE GENERATION SYSTEM / A6img 0.2</div><h1>{activeView === "workbench" ? (activeProject?.name || "默认项目") : activeView === "angle" ? "视角工具" : "4K 高清修复工具"}</h1><p>{activeView === "workbench" ? "当前项目的结果自动保存在本地。" : activeView === "angle" ? "在当前项目中组织多视角生成任务。" : "从当前项目选择图片，创建高清修复任务。"}</p></div>
             <div className="head-actions"><button className="quiet-btn" onClick={() => setTasks((current) => current.filter((task) => task.projectId !== activeProject?.id))} disabled={!projectTasks.length}><Trash2 size={15} />清空结果</button><button className="icon-btn bordered" title="功能说明"><CircleHelp size={16} /></button></div>
           </div>
 
@@ -433,7 +433,7 @@ function SettingsDialog({ draft, apiKeyConfigured, availableModels, saving, onCh
     setModelsLoading(true);
     setModelStatus("正在读取模型列表…");
     try {
-      const result = await window.jbb?.settings?.listModels?.({ baseUrl: draft.apiBaseUrl, apiMode: draft.apiMode, apiKey: draft.apiKey });
+      const result = await window.a6api?.settings?.listModels?.({ baseUrl: draft.apiBaseUrl, apiMode: draft.apiMode, apiKey: draft.apiKey });
       setLatency(Number.isFinite(result?.latencyMs) ? result.latencyMs : null);
       if (!result?.ok) {
         setModelStatus(result?.error || "模型列表读取失败，请检查连接配置。");
@@ -468,8 +468,8 @@ function SettingsDialog({ draft, apiKeyConfigured, availableModels, saving, onCh
           <div className="settings-section-heading"><h3 id="connection-section-title">连接</h3><span>OpenAI Compatible</span></div>
           <div className="settings-field">
             <div className="settings-label-row"><label htmlFor="settings-base-url">中转站地址</label><span className="connection-latency" role="status">{latency == null ? "未检测" : `${latency} ms`}</span></div>
-            <input id="settings-base-url" autoFocus value={draft.apiBaseUrl} onChange={(event) => onChange({ apiBaseUrl: event.target.value })} inputMode="url" autoComplete="url" spellCheck="false" placeholder="金贝贝或 https://example.com/v1" />
-            <p>默认使用金贝贝国内站（https://cn.jbbt.cc/v1）；也可填写其他根地址或以 /v1 结尾的地址。</p>
+            <input id="settings-base-url" autoFocus value={draft.apiBaseUrl} onChange={(event) => onChange({ apiBaseUrl: event.target.value })} inputMode="url" autoComplete="url" spellCheck="false" placeholder="A6api站或 https://example.com/v1" />
+            <p>默认使用A6api站国内站（https://www.a6api.cc.cd/v1）；也可填写其他根地址或以 /v1 结尾的地址。</p>
           </div>
           <div className="settings-field">
             <label htmlFor="settings-api-mode">请求模式</label>

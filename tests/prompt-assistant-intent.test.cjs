@@ -8,7 +8,7 @@ const publicPath = path.join(root, "renderer", "public", "prompt-assistant-inten
 const indexHtml = fs.readFileSync(path.join(root, "renderer", "index.html"), "utf8");
 global.window = global;
 require(sourcePath);
-const intent = global.JBBPromptAssistantIntent;
+const intent = global.A6APIPromptAssistantIntent;
 
 assert.equal(fs.readFileSync(sourcePath, "utf8"), fs.readFileSync(publicPath, "utf8"));
 assert.match(indexHtml, /<script src="\.\/prompt-assistant-intent\.js"><\/script>/);

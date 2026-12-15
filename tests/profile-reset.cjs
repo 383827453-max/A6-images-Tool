@@ -27,7 +27,7 @@ async function exists(file) {
 }
 
 async function main() {
-  const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "jbbimg-profile-reset-"));
+  const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "a6img-profile-reset-"));
   try {
     const dataRoot = path.join(tempRoot, "data");
     const logsRoot = path.join(tempRoot, "logs");

@@ -22,15 +22,15 @@ assert.match(mainSource, /mainWindow\.moveTop\(\)/);
 assert.doesNotMatch(mainSource, /second-instance[\s\S]{0,300}(?:dialog|MessageBox|showMessageBox)/);
 
 assert.equal(packageJson.version, "0.3.111");
-assert.equal(packageJson.build.appId, "cn.jbbimg.desktop");
-assert.equal(packageJson.build.win.executableName, "JBBimg");
+assert.equal(packageJson.build.appId, "cn.a6img.desktop");
+assert.equal(packageJson.build.win.executableName, "A6img");
 assert.equal(packageJson.build.nsis.guid, "7b141cc7-d57c-5908-af89-47db935b5de0");
 assert.equal(packageJson.build.nsis.oneClick, false);
 assert.equal(packageJson.build.nsis.allowToChangeInstallationDirectory, true);
 assert.equal(packageJson.build.nsis.runAfterFinish, true);
 assert.equal(packageJson.build.nsis.deleteAppDataOnUninstall, false);
-assert.equal(packageJson.build.nsis.shortcutName, "金贝贝生图工具");
-assert.equal(packageJson.build.nsis.uninstallDisplayName, "金贝贝生图工具");
+assert.equal(packageJson.build.nsis.shortcutName, "A6api站生图工具");
+assert.equal(packageJson.build.nsis.uninstallDisplayName, "A6api站生图工具");
 assert.equal(packageJson.build.nsis.include, "build/installer.nsh");
 assert.equal(packageJson.build.directories.output, "../../output/installer-optimized/0.3.111");
 assert.deepEqual(packageJson.build.extraResources, [{

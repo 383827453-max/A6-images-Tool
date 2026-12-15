@@ -16,7 +16,7 @@ const {
 } = require("./profile-reset.cjs");
 
 protocol.registerSchemesAsPrivileged([{
-  scheme: "jbb-image",
+  scheme: "a6api-image",
   privileges: {
     standard: true,
     secure: true,
@@ -30,9 +30,9 @@ protocol.registerSchemesAsPrivileged([{
 // 普通 `npm start` 应加载最近一次构建的 dist 页面，避免白屏。
 const isDev = !app.isPackaged && process.argv.includes("--dev");
 const projectRoot = path.resolve(__dirname, "..");
-const packagedUserRoot = path.join(app.getPath("appData"), "JBBimg");
+const packagedUserRoot = path.join(app.getPath("appData"), "A6img");
 const dataRoot = app.isPackaged ? path.join(packagedUserRoot, "data") : path.join(projectRoot, "data");
-const outputsRoot = app.isPackaged ? path.join(app.getPath("pictures"), "JBBimg") : path.join(projectRoot, "outputs");
+const outputsRoot = app.isPackaged ? path.join(app.getPath("pictures"), "A6img") : path.join(projectRoot, "outputs");
 const logsRoot = app.isPackaged ? path.join(packagedUserRoot, "logs") : path.join(projectRoot, "logs");
 const storage = createStorage({ dataRoot, outputsRoot, logsRoot });
 const requestLogs = createRequestLogService({ dataRoot });
@@ -85,14 +85,14 @@ let allowMainWindowClose = false;
 let mainWindowClosePending = false;
 let mainWindowCloseTimer = null;
 const inspiration = createInspirationService({ dataRoot, logsRoot, onEvent: (payload) => mainWindow?.webContents.send("inspiration:status", payload) });
-const JBB_PRIMARY_BASE_URL = "https://downstream.jbbtoken.cn/v1";
-const JBB_FALLBACK_BASE_URL = "https://cn.jbbt.cc/v1";
-const JBB_PAGES_BASE_URL = "https://jbbt.pages.dev/v1";
-const JBB_BASE_URLS = new Set([JBB_PRIMARY_BASE_URL, JBB_FALLBACK_BASE_URL, JBB_PAGES_BASE_URL].map((value) => value.toLowerCase()));
+const A6API_PRIMARY_BASE_URL = "https://www.a6api.cc.cd/v1";
+const A6API_FALLBACK_BASE_URL = "https://www.a6api.cc.cd/v1";
+const A6API_PAGES_BASE_URL = "https://www.a6api.cc.cd/v1";
+const A6API_BASE_URLS = new Set([A6API_PRIMARY_BASE_URL, A6API_FALLBACK_BASE_URL, A6API_PAGES_BASE_URL].map((value) => value.toLowerCase()));
 const externalSourceHosts = new Set([
   "image.prompt123.cn", "www.aiwind.org", "opennana.com", "prompthub.xin", "www.prompthub.xin",
   "aiart.pics", "www.aiart.pics", "youmind.com", "www.youmind.com", "prompthero.com", "www.prompthero.com",
-  "downstream.jbbtoken.cn",
+  "www.a6api.cc.cd",
   "2slides.com", "www.2slides.com"
 ]);
 
@@ -118,12 +118,12 @@ function normalizeExternalSourceUrl(value) {
 
 function normalizeApiBaseUrl(input, apiMode = "compatible") {
   const raw = String(input || "").trim();
-  if (!raw || raw === "金贝贝") return apiMode === "official" ? "https://api.openai.com/v1" : JBB_PRIMARY_BASE_URL;
+  if (!raw || raw === "A6api站") return apiMode === "official" ? "https://api.openai.com/v1" : A6API_PRIMARY_BASE_URL;
   const parsed = new URL(raw); if (!/^https?:$/.test(parsed.protocol)) throw new Error("中转站地址只支持 http 或 https 协议");
   if (parsed.username || parsed.password) throw new Error("中转站地址不能包含用户名或密码");
   parsed.search = ""; parsed.hash = ""; parsed.pathname = parsed.pathname.replace(/\/+$/, ""); if (!/\/v1$/i.test(parsed.pathname)) parsed.pathname = `${parsed.pathname}/v1`.replace(/\/+/g, "/"); return parsed.toString().replace(/\/$/, "");
 }
-function displayBaseUrl(value) { const normalized = String(value || "").trim().replace(/\/+$/, ""); return JBB_BASE_URLS.has(normalized.toLowerCase()) ? "金贝贝" : normalized; }
+function displayBaseUrl(value) { const normalized = String(value || "").trim().replace(/\/+$/, ""); return A6API_BASE_URLS.has(normalized.toLowerCase()) ? "A6api站" : normalized; }
 function parseEnv(text = "") { const values = {}; for (const line of String(text).split(/\r?\n/)) { const match = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/); if (match) values[match[1]] = match[2].replace(/^("|')(.*)\1$/, "$2"); } return values; }
 function serializeEnv(values = {}) { return `${Object.entries(values).map(([key, value]) => `${key}=${JSON.stringify(String(value ?? ""))}`).join("\n")}\n`; }
 async function readCredentials() { return parseEnv(await storage.readText(".env", "")); }
@@ -330,7 +330,7 @@ function imageProtocolError(error) {
 }
 
 function registerImageProtocol() {
-  protocol.handle("jbb-image", async (request) => {
+  protocol.handle("a6api-image", async (request) => {
     try {
       const requestUrl = new URL(request.url);
       if (requestUrl.hostname !== "local") return new Response("Not found", { status: 404 });
@@ -718,7 +718,7 @@ async function createWindow() {
   const initialBounds = getCenteredWindowBounds(display, width, height);
   allowMainWindowClose = false;
   mainWindowClosePending = false;
-  mainWindow = new BrowserWindow({ ...initialBounds, minWidth: sizing.minimumWidth, minHeight: sizing.minimumHeight, frame: false, show: false, backgroundColor: "#f8fafc", title: "金贝贝生图工具 · JBBimg 0.3.111", icon: path.join(__dirname, "../renderer/public/jbb-icon.png"), webPreferences: { contextIsolation: true, nodeIntegration: false, preload: path.join(__dirname, "preload.cjs") } });
+  mainWindow = new BrowserWindow({ ...initialBounds, minWidth: sizing.minimumWidth, minHeight: sizing.minimumHeight, frame: false, show: false, backgroundColor: "#f8fafc", title: "A6api站生图工具 · A6img 0.3.111", icon: path.join(__dirname, "../renderer/public/a6api-icon.png"), webPreferences: { contextIsolation: true, nodeIntegration: false, preload: path.join(__dirname, "preload.cjs") } });
   applyWindowZoom(initialWindowSize.fitScale);
   activeDisplayId = String(display.id);
   mainWindow.on("move", () => scheduleDisplayAdaptation("window-move"));
@@ -853,9 +853,9 @@ function registerIpc() {
     }
     const installer = latestReleaseCheck?.installer || null;
     if (!installer?.url || !isAllowedReleaseUrl(installer.url)) return { ok: false, error: "没有可用的安装包下载地址" };
-    const filename = path.basename(decodeURIComponent(new URL(installer.url).pathname)) || "JBBimg-update.exe";
+    const filename = path.basename(decodeURIComponent(new URL(installer.url).pathname)) || "A6img-update.exe";
     const downloadDirectory = process.platform === "darwin"
-      ? path.join(app.getPath("downloads"), "JBBimg")
+      ? path.join(app.getPath("downloads"), "A6img")
       : path.dirname(process.execPath);
     await fs.mkdir(downloadDirectory, { recursive: true });
     const targetPath = path.join(downloadDirectory, filename);
@@ -864,8 +864,8 @@ function registerIpc() {
       let releaseAssetSize = Number(installer.size || 0);
       if (!releaseAssetSize && latestReleaseCheck?.latestVersion) {
         try {
-          const assetResponse = await net.fetch(`https://api.github.com/repos/xiao9633609-commits/JBB-images-Tool/releases/tags/v${latestReleaseCheck.latestVersion}`, {
-            headers: { Accept: "application/vnd.github+json", "User-Agent": `JBBimg/${app.getVersion()}` },
+          const assetResponse = await net.fetch(`https://api.github.com/repos/383827453-max/A6-images-Tool/releases/tags/v${latestReleaseCheck.latestVersion}`, {
+            headers: { Accept: "application/vnd.github+json", "User-Agent": `A6img/${app.getVersion()}` },
             cache: "no-store"
           });
           if (assetResponse.ok) {
@@ -905,7 +905,7 @@ function registerIpc() {
   ipcMain.handle("release:install-downloaded", async (_event, input = {}) => {
     const targetPath = String(input.path || "");
     const allowedDirectory = process.platform === "darwin"
-      ? path.join(app.getPath("downloads"), "JBBimg")
+      ? path.join(app.getPath("downloads"), "A6img")
       : path.dirname(process.execPath);
     if (!targetPath || path.dirname(targetPath).toLowerCase() !== allowedDirectory.toLowerCase()) {
       return { ok: false, error: "安装包路径校验失败" };
@@ -1149,7 +1149,7 @@ if (!hasSingleInstanceLock) {
     if (!app.isPackaged) {
       await migrateLegacy({ projectRoot, dataRoot, outputsRoot, migrationsRoot: storage.migrationsRoot });
     }
-    for (const filename of ["inspiration-sync.ps1", "run-inspiration-sync.cmd", "jbb-sync-handler.ps1", "jbb-sync-token.txt", "jbb-sync-protocol-status.json", "README-inspiration-sync.txt"]) {
+    for (const filename of ["inspiration-sync.ps1", "run-inspiration-sync.cmd", "a6api-sync-handler.ps1", "a6api-sync-token.txt", "a6api-sync-protocol-status.json", "README-inspiration-sync.txt"]) {
       await fs.rm(path.join(dataRoot, filename), { force: true });
     }
     await fs.rm(path.join(dataRoot, "创作灵感同步-安装与卸载"), { recursive: true, force: true });

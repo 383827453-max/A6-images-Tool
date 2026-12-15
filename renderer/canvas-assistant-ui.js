@@ -1,4 +1,4 @@
-(function initJBBCanvasAssistantUI(global) {
+(function initA6APICanvasAssistantUI(global) {
   "use strict";
 
   const SVG_NS = "http://www.w3.org/2000/svg";
@@ -89,8 +89,8 @@
   }
 
   function createBrandImage() {
-    const image = createElement("img", "jbb-canvas-assistant__brand-image");
-    image.src = "./jbb-assistant-icon.png";
+    const image = createElement("img", "a6api-canvas-assistant__brand-image");
+    image.src = "./a6api-assistant-icon.png";
     image.alt = "";
     image.draggable = false;
     image.setAttribute("aria-hidden", "true");
@@ -121,18 +121,18 @@
   }
 
   function buildContextRow(iconName, label, value) {
-    const row = createElement("div", "jbb-canvas-assistant__context-row");
+    const row = createElement("div", "a6api-canvas-assistant__context-row");
     row.appendChild(createIcon(iconName));
-    const body = createElement("div", "jbb-canvas-assistant__context-copy");
-    body.appendChild(createElement("span", "jbb-canvas-assistant__context-label", label));
-    body.appendChild(createElement("strong", "jbb-canvas-assistant__context-value", value));
+    const body = createElement("div", "a6api-canvas-assistant__context-copy");
+    body.appendChild(createElement("span", "a6api-canvas-assistant__context-label", label));
+    body.appendChild(createElement("strong", "a6api-canvas-assistant__context-value", value));
     row.appendChild(body);
     return row;
   }
 
   function renderEmptyMessages(container) {
-    const empty = createElement("div", "jbb-canvas-assistant__empty");
-    const icon = createElement("span", "jbb-canvas-assistant__empty-icon");
+    const empty = createElement("div", "a6api-canvas-assistant__empty");
+    const icon = createElement("span", "a6api-canvas-assistant__empty-icon");
     icon.appendChild(createIcon("sparkles"));
     empty.appendChild(icon);
     empty.appendChild(createElement("strong", "", "告诉我你想怎样调整画布"));
@@ -171,7 +171,7 @@
   }
 
   function createMessageCopyButton(text) {
-    const button = createIconButton("copy", "复制消息", "jbb-canvas-assistant__message-copy");
+    const button = createIconButton("copy", "复制消息", "a6api-canvas-assistant__message-copy");
     let resetTimer = 0;
     ["pointerdown", "click", "copy"].forEach((eventName) => {
       button.addEventListener(eventName, (event) => event.stopPropagation());
@@ -194,8 +194,8 @@
   }
 
   function setMessageExpanded(article, expanded) {
-    const content = article?.querySelector(".jbb-canvas-assistant__message-content");
-    const disclosure = article?.querySelector(".jbb-canvas-assistant__message-disclosure");
+    const content = article?.querySelector(".a6api-canvas-assistant__message-content");
+    const disclosure = article?.querySelector(".a6api-canvas-assistant__message-disclosure");
     if (!content || !disclosure) return;
     const nextExpanded = Boolean(expanded);
     article.classList.toggle("is-collapsed", !nextExpanded);
@@ -209,8 +209,8 @@
   function syncMessageDisclosures() {
     if (!mounted || !mounted.open) return;
     mounted.messageList.querySelectorAll("[data-message-collapse-candidate='true']").forEach((article) => {
-      const content = article.querySelector(".jbb-canvas-assistant__message-content");
-      const disclosure = article.querySelector(".jbb-canvas-assistant__message-disclosure");
+      const content = article.querySelector(".a6api-canvas-assistant__message-content");
+      const disclosure = article.querySelector(".a6api-canvas-assistant__message-disclosure");
       if (!content || !disclosure) return;
       const styles = global.getComputedStyle(content);
       const lineHeight = Number.parseFloat(styles.lineHeight);
@@ -240,19 +240,19 @@
     list.forEach((message, index) => {
       const item = typeof message === "object" && message ? message : { content: message };
       const role = ["user", "assistant", "system", "error"].includes(item.role) ? item.role : "assistant";
-      const article = createElement("article", `jbb-canvas-assistant__message is-${role}`);
+      const article = createElement("article", `a6api-canvas-assistant__message is-${role}`);
       const meta = createElement(
         "div",
-        "jbb-canvas-assistant__message-meta",
-        role === "user" ? "你" : role === "error" ? "执行失败" : role === "system" ? "画布状态" : "金贝贝 AI"
+        "a6api-canvas-assistant__message-meta",
+        role === "user" ? "你" : role === "error" ? "执行失败" : role === "system" ? "画布状态" : "A6api站 AI"
       );
       const messageText = formatMessageContent(item);
-      const body = createElement("div", "jbb-canvas-assistant__message-body");
-      const main = createElement("div", "jbb-canvas-assistant__message-main");
-      const content = createElement("div", "jbb-canvas-assistant__message-content", messageText);
-      const disclosure = createElement("button", "jbb-canvas-assistant__message-disclosure", "已折叠 · 展开");
+      const body = createElement("div", "a6api-canvas-assistant__message-body");
+      const main = createElement("div", "a6api-canvas-assistant__message-main");
+      const content = createElement("div", "a6api-canvas-assistant__message-content", messageText);
+      const disclosure = createElement("button", "a6api-canvas-assistant__message-disclosure", "已折叠 · 展开");
       const collapseCandidate = index < list.length - 1;
-      content.id = `jbb-canvas-assistant-message-${mounted.messageRenderToken}-${index}`;
+      content.id = `a6api-canvas-assistant-message-${mounted.messageRenderToken}-${index}`;
       disclosure.type = "button";
       disclosure.hidden = true;
       disclosure.setAttribute("aria-controls", content.id);
@@ -298,12 +298,12 @@
     mounted.planRegion.hidden = !mounted.plan;
     if (!mounted.plan) return;
 
-    const card = createElement("section", "jbb-canvas-assistant__plan");
-    const header = createElement("div", "jbb-canvas-assistant__plan-header");
-    const heading = createElement("div", "jbb-canvas-assistant__plan-heading");
+    const card = createElement("section", "a6api-canvas-assistant__plan");
+    const header = createElement("div", "a6api-canvas-assistant__plan-header");
+    const heading = createElement("div", "a6api-canvas-assistant__plan-heading");
     heading.appendChild(createIcon("nodes"));
     heading.appendChild(createElement("strong", "", mounted.plan.title || "准备执行画布操作"));
-    const status = createElement("span", "jbb-canvas-assistant__plan-status");
+    const status = createElement("span", "a6api-canvas-assistant__plan-status");
     const statusValue = mounted.plan.status || (mounted.plan.needsConfirmation === false ? "ready" : "confirm");
     status.dataset.status = statusValue;
     status.textContent = statusValue === "running"
@@ -319,21 +319,21 @@
     card.appendChild(header);
 
     if (mounted.plan.description) {
-      card.appendChild(createElement("p", "jbb-canvas-assistant__plan-description", mounted.plan.description));
+      card.appendChild(createElement("p", "a6api-canvas-assistant__plan-description", mounted.plan.description));
     }
 
     const operations = normalizeOperations(mounted.plan);
     if (operations.length) {
-      const list = createElement("ol", "jbb-canvas-assistant__plan-list");
+      const list = createElement("ol", "a6api-canvas-assistant__plan-list");
       operations.forEach((operation) => list.appendChild(createElement("li", "", operation)));
       card.appendChild(list);
     }
 
     if (mounted.plan.needsConfirmation !== false && !["running", "done"].includes(statusValue)) {
-      const actions = createElement("div", "jbb-canvas-assistant__plan-actions");
-      const cancel = createIconButton("cancel", "取消这次操作", "jbb-canvas-assistant__button is-secondary");
+      const actions = createElement("div", "a6api-canvas-assistant__plan-actions");
+      const cancel = createIconButton("cancel", "取消这次操作", "a6api-canvas-assistant__button is-secondary");
       cancel.appendChild(createElement("span", "", "取消"));
-      const confirm = createIconButton("check", "确认执行画布操作", "jbb-canvas-assistant__button is-primary");
+      const confirm = createIconButton("check", "确认执行画布操作", "a6api-canvas-assistant__button is-primary");
       confirm.appendChild(createElement("span", "", "确认执行"));
       cancel.disabled = mounted.busy || mounted.disabled;
       confirm.disabled = mounted.busy || mounted.disabled;
@@ -405,7 +405,7 @@
     mounted.root.classList.toggle("is-open", nextOpen);
     mounted.panel.hidden = !nextOpen;
     mounted.toggle.setAttribute("aria-expanded", String(nextOpen));
-    mounted.toggle.setAttribute("aria-label", nextOpen ? "收起金贝贝 AI 画布助手" : "展开金贝贝 AI 画布助手");
+    mounted.toggle.setAttribute("aria-label", nextOpen ? "收起A6api站 AI 画布助手" : "展开A6api站 AI 画布助手");
     invoke(mounted.options.onOpenChange, nextOpen);
     requestAnimationFrame(() => {
       if (!mounted) return;
@@ -455,97 +455,97 @@
   function mount(options) {
     const config = options && typeof options === "object" ? options : {};
     const host = resolveHost(config.host);
-    if (!host) throw new Error("JBBCanvasAssistantUI.mount 需要有效的 host 元素");
+    if (!host) throw new Error("A6APICanvasAssistantUI.mount 需要有效的 host 元素");
     destroy();
 
-    const root = createElement("div", "jbb-canvas-assistant");
+    const root = createElement("div", "a6api-canvas-assistant");
     root.dataset.canvasAssistantUi = "true";
 
-    const toggle = createElement("button", "jbb-canvas-assistant__toggle");
+    const toggle = createElement("button", "a6api-canvas-assistant__toggle");
     toggle.type = "button";
     toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "展开金贝贝 AI 画布助手");
-    toggle.title = "金贝贝 AI 画布助手";
-    const toggleIcon = createElement("span", "jbb-canvas-assistant__toggle-icon");
+    toggle.setAttribute("aria-label", "展开A6api站 AI 画布助手");
+    toggle.title = "A6api站 AI 画布助手";
+    const toggleIcon = createElement("span", "a6api-canvas-assistant__toggle-icon");
     toggleIcon.appendChild(createBrandImage());
-    toggle.append(toggleIcon, createElement("span", "jbb-canvas-assistant__toggle-text", "金贝贝"));
+    toggle.append(toggleIcon, createElement("span", "a6api-canvas-assistant__toggle-text", "A6api站"));
 
-    const panel = createElement("aside", "jbb-canvas-assistant__panel");
+    const panel = createElement("aside", "a6api-canvas-assistant__panel");
     panel.hidden = true;
-    panel.setAttribute("aria-label", "金贝贝 AI 画布助手");
+    panel.setAttribute("aria-label", "A6api站 AI 画布助手");
 
-    const header = createElement("header", "jbb-canvas-assistant__header");
-    const identity = createElement("div", "jbb-canvas-assistant__identity");
-    const avatar = createElement("span", "jbb-canvas-assistant__avatar");
+    const header = createElement("header", "a6api-canvas-assistant__header");
+    const identity = createElement("div", "a6api-canvas-assistant__identity");
+    const avatar = createElement("span", "a6api-canvas-assistant__avatar");
     avatar.appendChild(createBrandImage());
-    const titleBlock = createElement("div", "jbb-canvas-assistant__title-block");
-    titleBlock.appendChild(createElement("strong", "jbb-canvas-assistant__title", "金贝贝助手"));
-    titleBlock.appendChild(createElement("span", "jbb-canvas-assistant__ai-label", "无限画布操作助手"));
+    const titleBlock = createElement("div", "a6api-canvas-assistant__title-block");
+    titleBlock.appendChild(createElement("strong", "a6api-canvas-assistant__title", "A6api站助手"));
+    titleBlock.appendChild(createElement("span", "a6api-canvas-assistant__ai-label", "无限画布操作助手"));
     identity.append(avatar, titleBlock);
-    const headerActions = createElement("div", "jbb-canvas-assistant__header-actions");
-    const clearButton = createIconButton("trash", "清空对话", "jbb-canvas-assistant__icon-button");
-    const closeButton = createIconButton("chevron-left", "收起助手", "jbb-canvas-assistant__icon-button");
+    const headerActions = createElement("div", "a6api-canvas-assistant__header-actions");
+    const clearButton = createIconButton("trash", "清空对话", "a6api-canvas-assistant__icon-button");
+    const closeButton = createIconButton("chevron-left", "收起助手", "a6api-canvas-assistant__icon-button");
     headerActions.append(clearButton, closeButton);
     header.append(identity, headerActions);
 
-    const context = createElement("section", "jbb-canvas-assistant__context");
+    const context = createElement("section", "a6api-canvas-assistant__context");
     context.setAttribute("aria-label", "当前画布上下文");
     const projectRow = buildContextRow("folder", "当前项目", normalizeSummary(config.projectSummary, "未选择项目"));
     const selectionRow = buildContextRow("nodes", "选中节点", normalizeSummary(config.selectionSummary, "未选择节点"));
-    const projectValue = projectRow.querySelector(".jbb-canvas-assistant__context-value");
-    const selectionValue = selectionRow.querySelector(".jbb-canvas-assistant__context-value");
+    const projectValue = projectRow.querySelector(".a6api-canvas-assistant__context-value");
+    const selectionValue = selectionRow.querySelector(".a6api-canvas-assistant__context-value");
     context.append(projectRow, selectionRow);
 
-    const body = createElement("div", "jbb-canvas-assistant__body");
-    const messageList = createElement("div", "jbb-canvas-assistant__messages");
+    const body = createElement("div", "a6api-canvas-assistant__body");
+    const messageList = createElement("div", "a6api-canvas-assistant__messages");
     messageList.setAttribute("role", "log");
     messageList.setAttribute("aria-label", "对话记录");
     messageList.setAttribute("aria-live", "polite");
     messageList.setAttribute("aria-relevant", "additions text");
     messageList.tabIndex = 0;
-    const planRegion = createElement("div", "jbb-canvas-assistant__plan-region");
+    const planRegion = createElement("div", "a6api-canvas-assistant__plan-region");
     planRegion.hidden = true;
     body.append(messageList, planRegion);
 
-    const busyBar = createElement("div", "jbb-canvas-assistant__busy");
+    const busyBar = createElement("div", "a6api-canvas-assistant__busy");
     busyBar.hidden = true;
     busyBar.setAttribute("role", "status");
-    const busyDots = createElement("span", "jbb-canvas-assistant__busy-dots");
+    const busyDots = createElement("span", "a6api-canvas-assistant__busy-dots");
     busyDots.append(createElement("i"), createElement("i"), createElement("i"));
     const busyLabel = createElement("span", "", "正在理解画布操作...");
     busyBar.append(busyDots, busyLabel);
 
-    const error = createElement("div", "jbb-canvas-assistant__error");
+    const error = createElement("div", "a6api-canvas-assistant__error");
     error.hidden = true;
     error.setAttribute("role", "alert");
     error.appendChild(createIcon("alert"));
     const errorText = createElement("span");
-    const errorAction = createIconButton("retry", "重试", "jbb-canvas-assistant__error-action");
+    const errorAction = createIconButton("retry", "重试", "a6api-canvas-assistant__error-action");
     const errorActionLabel = createElement("span", "", "重试");
     errorAction.appendChild(errorActionLabel);
     errorAction.hidden = true;
     error.append(errorText, errorAction);
 
-    const composer = createElement("div", "jbb-canvas-assistant__composer");
-    const input = createElement("textarea", "jbb-canvas-assistant__input");
-    input.id = "jbb-canvas-assistant-input";
+    const composer = createElement("div", "a6api-canvas-assistant__composer");
+    const input = createElement("textarea", "a6api-canvas-assistant__input");
+    input.id = "a6api-canvas-assistant-input";
     input.rows = 2;
     input.placeholder = config.placeholder || "例如：创建一个 1:1 的生图节点，并连接选中的提示词";
-    input.setAttribute("aria-label", "向金贝贝描述画布操作");
-    const composerActions = createElement("div", "jbb-canvas-assistant__composer-actions");
-    const modelPill = createElement("span", "jbb-canvas-assistant__model-pill");
+    input.setAttribute("aria-label", "向A6api站描述画布操作");
+    const composerActions = createElement("div", "a6api-canvas-assistant__composer-actions");
+    const modelPill = createElement("span", "a6api-canvas-assistant__model-pill");
     modelPill.append(createIcon("sparkles"), createElement("span", "", config.modelLabel || "沿用工作台对话模型"));
-    const composerCommandActions = createElement("div", "jbb-canvas-assistant__composer-command-actions");
-    const expandButton = createIconButton("expand", "展开对话输入框", "jbb-canvas-assistant__composer-expand");
+    const composerCommandActions = createElement("div", "a6api-canvas-assistant__composer-command-actions");
+    const expandButton = createIconButton("expand", "展开对话输入框", "a6api-canvas-assistant__composer-expand");
     expandButton.setAttribute("aria-controls", input.id);
     expandButton.setAttribute("aria-expanded", "false");
-    const sendButton = createIconButton("arrow-up", "发送给金贝贝", "jbb-canvas-assistant__send");
+    const sendButton = createIconButton("arrow-up", "发送给A6api站", "a6api-canvas-assistant__send");
     composerCommandActions.append(expandButton, sendButton);
     composerActions.append(modelPill, composerCommandActions);
     composer.append(input, composerActions);
-    const privacy = createElement("p", "jbb-canvas-assistant__privacy", "发送时会读取当前项目画布、选中节点和连接关系。");
+    const privacy = createElement("p", "a6api-canvas-assistant__privacy", "发送时会读取当前项目画布、选中节点和连接关系。");
 
-    const footer = createElement("footer", "jbb-canvas-assistant__footer");
+    const footer = createElement("footer", "a6api-canvas-assistant__footer");
     footer.append(busyBar, error, composer, privacy);
     panel.append(header, context, body, footer);
     root.append(toggle, panel);
@@ -654,5 +654,5 @@
     destroy
   });
 
-  global.JBBCanvasAssistantUI = api;
+  global.A6APICanvasAssistantUI = api;
 })(window);

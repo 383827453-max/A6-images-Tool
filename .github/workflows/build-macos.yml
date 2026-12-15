@@ -63,7 +63,7 @@ jobs:
       - name: Upload macOS packages
         uses: actions/upload-artifact@v7
         with:
-          name: JBBimg-macOS-${{ matrix.arch }}
+          name: A6img-macOS-${{ matrix.arch }}
           path: |
             output/installer/*.dmg
             output/installer/*.zip
@@ -80,7 +80,7 @@ jobs:
       - name: Download macOS packages
         uses: actions/download-artifact@v8
         with:
-          pattern: JBBimg-macOS-*
+          pattern: A6img-macOS-*
           path: release
           merge-multiple: true
 
@@ -92,7 +92,7 @@ jobs:
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             echo "Release $GITHUB_REF_NAME already exists."
           else
-            gh release create "$GITHUB_REF_NAME" --title "JBBimg $GITHUB_REF_NAME" --generate-notes
+            gh release create "$GITHUB_REF_NAME" --title "A6img $GITHUB_REF_NAME" --generate-notes
           fi
 
       - name: Upload packages to release

@@ -15,7 +15,7 @@ assert.match(renderer, /function chooseNewestProjectSnapshot\(localSnapshot, sto
 assert.match(renderer, /const usableLocalSnapshot = isUsableProjectSnapshot\(localSnapshot\) \? localSnapshot : null/);
 assert.match(renderer, /getProjectSnapshotTimestamp\(usableLocalSnapshot\) >= getProjectSnapshotTimestamp\(usableStoredSnapshot\)/);
 assert.match(renderer, /const snapshot = \{ schemaVersion: 1, savedAt: new Date\(\)\.toISOString\(\), activeProjectId:/);
-assert.match(renderer, /queueStorageWrite\(\(\) => window\.jbb\.storage\.writeJson\("projects\.json", snapshot\)\)/);
+assert.match(renderer, /queueStorageWrite\(\(\) => window\.a6api\.storage\.writeJson\("projects\.json", snapshot\)\)/);
 assert.match(renderer, /const settingsSaved = await saveSettings\(\)/);
 assert.match(renderer, /async function writeJsonFile[\s\S]*?await writable\.close\(\);[\s\S]*?return true;/);
 assert.match(renderer, /async function writeTextFile[\s\S]*?await writable\.close\(\);[\s\S]*?return true;/);
@@ -35,14 +35,14 @@ assert.match(renderer, /restoreTaskHistory\(result\.taskHistory, \{ merge: true,
 assert.match(renderer, /persistTaskHistory\(\),\s*persistProjectState\(\)/);
 assert.match(renderer, /const importContext = \{ project: null, name: getAvailableLegacyImportProjectName\(\) \}/);
 assert.match(renderer, /已保存到项目“\$\{importContext\.project\.name\}”/);
-assert.match(renderer, /queueStorageWrite\(\(\) => window\.jbb\.storage\.writeJson\("canvases\.json", payload\)\)/);
+assert.match(renderer, /queueStorageWrite\(\(\) => window\.a6api\.storage\.writeJson\("canvases\.json", payload\)\)/);
 assert.match(renderer, /async function flushApplicationStateBeforeClose\(\)/);
-assert.match(renderer, /const removePrepareCloseListener = window\.jbb\?\.window\?\.onPrepareClose/);
+assert.match(renderer, /const removePrepareCloseListener = window\.a6api\?\.window\?\.onPrepareClose/);
 assert.match(renderer, /if \(applicationInitializationPromise && !applicationStateHydrated\)/);
 assert.match(renderer, /if \(!applicationStateHydrated\)[\s\S]*?跳过关闭前写入以避免覆盖已有数据/);
 assert.match(renderer, /const results = await Promise\.allSettled\(saveOperations\)/);
 assert.match(renderer, /await state\.storageWriteQueue\.catch\(\(\) => false\)/);
-assert.match(renderer, /await window\.jbb\?\.window\?\.confirmClose\?\.\(\)/);
+assert.match(renderer, /await window\.a6api\?\.window\?\.confirmClose\?\.\(\)/);
 assert.match(renderer, /applicationInitializationPromise = initializeApplication\(\)[\s\S]*?applicationStateHydrated = true/);
 assert.match(renderer, /await restoreStoredDirectory\(\);\s*applicationStateHydrated = true/);
 assert.doesNotMatch(renderer, /历史目录尚未授权/);

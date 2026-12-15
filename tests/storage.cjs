@@ -5,7 +5,7 @@ const path = require("node:path");
 const { createStorage } = require("../electron/storage.cjs");
 
 async function main() {
-  const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "jbbimg-storage-test-"));
+  const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "a6img-storage-test-"));
   try {
     const storage = createStorage({
       dataRoot: path.join(tempRoot, "data"),

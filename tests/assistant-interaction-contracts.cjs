@@ -11,7 +11,7 @@ const canvasAssistantCssPublic = fs.readFileSync(path.join(root, "renderer", "pu
 const promptIntentSourcePath = path.join(root, "renderer", "prompt-assistant-intent.js");
 const promptIntentPublicPath = path.join(root, "renderer", "public", "prompt-assistant-intent.js");
 require(promptIntentSourcePath);
-const promptIntent = global.JBBPromptAssistantIntent;
+const promptIntent = global.A6APIPromptAssistantIntent;
 
 function sectionBetween(source, start, end) {
   const startIndex = source.indexOf(start);
@@ -61,7 +61,7 @@ assert.equal(
   fs.readFileSync(promptIntentPublicPath, "utf8")
 );
 assert.match(assistantRequest, /const parsedResult = parseAssistantReply\(await parseSuccessResponse\(response\)\)/);
-assert.match(assistantRequest, /const result = window\.JBBPromptAssistantIntent\.guardResult\(userText, parsedResult\)/);
+assert.match(assistantRequest, /const result = window\.A6APIPromptAssistantIntent\.guardResult\(userText, parsedResult\)/);
 assert.match(assistantRequest, /completedResult\?\.action === "generate_image"/);
 assert.match(assistantRequest, /await submitAssistantSingleTask\(generatedPrompt\)/);
 assert.match(assistantRequest, /result\.action === "create_task_set" && result\.tasks\.length >= 2/);
@@ -85,7 +85,7 @@ const canvasOptimizationContext = sectionBetween(
 assert.match(canvasOptimizationContext, /edge\.from === promptNodeId/);
 assert.match(canvasOptimizationContext, /item\.taskSourceNodeId === generatorId/);
 assert.match(canvasOptimizationContext, /\["failed", "timeout"\]\.includes\(item\.taskState\)/);
-assert.match(canvasOptimizationContext, /window\.jbb\?\.taskLogs\?\.list/);
+assert.match(canvasOptimizationContext, /window\.a6api\?\.taskLogs\?\.list/);
 assert.match(canvasOptimizationContext, /log\?\.config\?\.requestPrompt/);
 assert.match(canvasOptimizationContext, /接口错误：\$\{context\.message\}/);
 assert.match(canvasOptimizationContext, /Gemini Omni Flash \/ Veo 3\.1 Fast/);
@@ -203,11 +203,11 @@ assert.match(html, /function setAssistantInputExpanded\(expanded, focusInput = t
 // Canvas assistant: conceal the visual scrollbar without disabling wheel/keyboard/programmatic scroll.
 assert.equal(canvasAssistantUi, canvasAssistantUiPublic);
 assert.equal(canvasAssistantCss, canvasAssistantCssPublic);
-const messageRule = cssRule(canvasAssistantCss, ".jbb-canvas-assistant__messages");
+const messageRule = cssRule(canvasAssistantCss, ".a6api-canvas-assistant__messages");
 assert.match(messageRule, /overflow-y:\s*auto/);
 assert.match(messageRule, /overflow-x:\s*hidden/);
 assert.match(messageRule, /scrollbar-width:\s*none/);
-const webkitScrollbarRule = cssRule(canvasAssistantCss, ".jbb-canvas-assistant__messages::-webkit-scrollbar");
+const webkitScrollbarRule = cssRule(canvasAssistantCss, ".a6api-canvas-assistant__messages::-webkit-scrollbar");
 assert.match(webkitScrollbarRule, /display:\s*none/);
 assert.match(canvasAssistantUi, /mounted\.messageList\.scrollTop = mounted\.messageList\.scrollHeight/);
 assert.match(canvasAssistantUi, /root\.addEventListener\("wheel", \(event\) => event\.stopPropagation\(\), \{ passive: true \}\)/);

@@ -65,7 +65,7 @@
   });
 
   const CANVAS_ASSISTANT_SYSTEM_PROMPT = [
-    "你是金贝贝无限画布助手。你的权限只限于当前无限画布项目，不是工作区助手。",
+    "你是A6api站无限画布助手。你的权限只限于当前无限画布项目，不是工作区助手。",
     "你只能根据用户要求和提供的当前项目快照生成白名单 JSON 操作计划，不能输出代码、脚本、API Key、文件路径操作或全局设置修改。",
     "只能操作快照 projectId 对应的当前项目，禁止读取、引用或操作其他项目。",
     "创建的节点使用 clientRef（例如 new_prompt_1），同一计划后续操作优先用 $new_prompt_1 引用；遗漏 $ 时仅在精确匹配本计划已创建的 clientRef 时兼容。已有节点必须使用快照中的真实 id。",
@@ -857,7 +857,7 @@
     if (localOperations.length) {
       transaction = await requireAdapterMethod(adapter, "beginTransaction")({
         projectId: validatedPlan.projectId,
-        label: "金贝贝画布助手",
+        label: "A6api站画布助手",
         operationCount: localOperations.length
       });
       try {

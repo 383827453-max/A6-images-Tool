@@ -31,9 +31,9 @@ assert.match(resultCardSource, /img\.onload = revealImage/);
 assert.match(resultCardSource, /img\.onerror = showImageError/);
 assert.match(resultCardSource, /prepareGalleryCardForReveal\(article\.closest\("\.task-set-stack"\) \|\| article\)/);
 assert.doesNotMatch(resultCardSource, /img\.addEventListener\("load"/);
-assert.match(html, /img-src 'self' data: blob: jbb-image:/);
-assert.match(html, /media-src 'self' blob: jbb-image: https: http:/);
-assert.match(html, /connect-src jbb-image:/);
+assert.match(html, /img-src 'self' data: blob: a6api-image:/);
+assert.match(html, /media-src 'self' blob: a6api-image: https: http:/);
+assert.match(html, /connect-src a6api-image:/);
 
 const reusableImageSource = sourceBetween(html, "let galleryReusableResultImages", "function createResultCard");
 assert.match(reusableImageSource, /function collectReusableResultImages\(\)/);
@@ -176,7 +176,7 @@ assert.match(resultCardSource, /sizeMismatch: measurements\.hasMismatch/);
 assert.match(html, /className = "result-size-alert"/);
 
 assert.match(main, /protocol\.registerSchemesAsPrivileged/);
-assert.match(main, /protocol\.handle\("jbb-image"/);
+assert.match(main, /protocol\.handle\("a6api-image"/);
 assert.match(main, /assertPathInsideImageRoot\(sourcePath\)/);
 assert.match(main, /nativeImage\.createThumbnailFromPath/);
 assert.match(main, /THUMBNAIL_EDGE = 448/);

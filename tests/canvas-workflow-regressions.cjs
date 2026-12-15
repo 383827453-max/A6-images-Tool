@@ -60,7 +60,7 @@ async function main() {
   const longMessage = Array.from({ length: 12 }, (_, index) => `第 ${index + 1} 行：${"完整原文".repeat(12)}`).join("\n");
   const persisted = [];
   const messageHarness = createUiHarness();
-  const messageSession = global.JBBCanvasAssistantBridge.createSession({
+  const messageSession = global.A6APICanvasAssistantBridge.createSession({
     actions: {
       summarizePlan: () => "无画布操作",
       executePlan: async () => ({ status: "executed", remoteSubmissions: 0 }),
@@ -87,14 +87,14 @@ async function main() {
   assert.match(messageRendering, /createMessageCopyButton\(messageText\)/);
   assert.match(messageRendering, /const collapseCandidate = index < list\.length - 1/);
   assert.match(messageRendering, /dataset\.messageCollapseCandidate = String\(collapseCandidate\)/);
-  assert.match(messageRendering, /jbb-canvas-assistant__message-disclosure/);
+  assert.match(messageRendering, /a6api-canvas-assistant__message-disclosure/);
   assert.match(messageRendering, /setAttribute\("aria-controls", content\.id\)/);
   assert.match(messageRendering, /setAttribute\("aria-expanded", "false"\)/);
   assert.match(messageRendering, /addEventListener\("click"/);
   assert.match(assistantUi, /disclosure\.textContent = nextExpanded \? "收起" : "已折叠 · 展开"/);
   assert.match(assistantUi, /content\.scrollHeight > fourLineHeight \+ 1/);
-  assert.match(assistantCss, /\.jbb-canvas-assistant__message\.is-collapsible\.is-collapsed \.jbb-canvas-assistant__message-content\s*{[^}]*-webkit-line-clamp:\s*4/s);
-  assert.match(assistantCss, /\.jbb-canvas-assistant__message-disclosure:focus-visible/);
+  assert.match(assistantCss, /\.a6api-canvas-assistant__message\.is-collapsible\.is-collapsed \.a6api-canvas-assistant__message-content\s*{[^}]*-webkit-line-clamp:\s*4/s);
+  assert.match(assistantCss, /\.a6api-canvas-assistant__message-disclosure:focus-visible/);
 
   // A batch plan submits every generation node. Any adapter failure rejects the plan instead of reporting success.
   await import(pathToFileURL(path.join(root, "renderer", "canvas-assistant-actions.js")).href);
@@ -185,13 +185,13 @@ async function main() {
   assert.match(grokProfile, /pollIntervalMs: 8000, requireVideoUrlOnComplete: true/);
   assert.match(grokProfile, /downloadPriority: "video_url", maxWaitMs: 10 \* 60 \* 1000/);
 
-  // The three downstream SD2 aliases follow the 2026-08-14 tested JBB contract.
+  // The three downstream SD2 aliases follow the 2026-08-14 tested A6API contract.
   const sd20Profile = sectionBetween(html, '"video-ds-2.0": Object.freeze({', '"video-ds-2.0-fast": Object.freeze({');
   const sd20FastProfile = sectionBetween(html, '"video-ds-2.0-fast": Object.freeze({', '"as-sd2.0-fast": Object.freeze({');
   const asSd20FastProfile = sectionBetween(html, '"as-sd2.0-fast": Object.freeze({', '"sora-v3-431-fast": Object.freeze({');
   for (const profile of [sd20Profile, sd20FastProfile, asSd20FastProfile]) {
     assert.match(profile, /transport: "mode-dependent"/);
-    assert.match(profile, /textTransport: "json", referenceTransport: "multipart", requestSchema: "jbb-sd2"/);
+    assert.match(profile, /textTransport: "json", referenceTransport: "multipart", requestSchema: "a6api-sd2"/);
     assert.match(profile, /sizes: Object\.freeze\(\["1280x720"\]\)/);
     assert.match(profile, /referenceModes: Object\.freeze\(\["text", "single"\]\), maxReferenceImages: 1/);
     assert.match(profile, /pollIntervalMs: 5000, maxWaitMs: 30 \* 60 \* 1000/);
@@ -227,7 +227,7 @@ async function main() {
     assert.match(profile, /pollIntervalMs: 8000, requireVideoUrlOnComplete: true/);
     assert.match(profile, /downloadPriority: "video_url"/);
   }
-  const videoPayload = sectionBetween(html, "function buildJbbVideoPayload", "function getJbbVideoTransport");
+  const videoPayload = sectionBetween(html, "function buildA6apiVideoPayload", "function getA6apiVideoTransport");
   assert.match(videoPayload, /if \(hasReference\) \{\s*payload\.seconds = seconds;\s*\} else \{\s*payload\.duration = seconds;\s*payload\.aspect_ratio = getVideoAspectRatio/s);
   assert.match(videoPayload, /profile\.requestSchema === "sora-v3"\) \{\s*payload\.seconds = seconds;\s*payload\.aspect_ratio = getVideoAspectRatio/s);
   assert.match(videoPayload, /\} else \{\s*payload\.seconds = seconds;\s*\}/s);
@@ -251,20 +251,20 @@ async function main() {
   assert.doesNotMatch(sanitizedGeminiFailurePrompt, /\bA above-the-thigh\b|^A\s*,\s*captured\b/im);
   assert.equal(sanitizeStructuredVideoPrompt("时长：6秒\n比例：9:16"), "");
   const videoCreate = sectionBetween(html, "async function requestVideoCreate", "async function requestVideoStatus");
-  assert.match(videoCreate, /const transport = getJbbVideoTransport\(config, Boolean\(referenceFile\)\)/);
+  assert.match(videoCreate, /const transport = getA6apiVideoTransport\(config, Boolean\(referenceFile\)\)/);
   assert.match(videoCreate, /if \(transport === "multipart"\)/);
   assert.match(videoCreate, /form\.append\("input_reference", referenceFile/);
   assert.match(videoCreate, /const reference = referenceFile \? await readBlobAsDataUrl\(referenceFile\) : null/);
   assert.match(videoCreate, /headers\["Content-Type"\] = "application\/json"/);
   const videoDownload = sectionBetween(html, "async function downloadVideoContent", "async function waitForVideoTask");
-  assert.ok(videoDownload.indexOf("profile.downloadPriority") < videoDownload.indexOf("getJbbVideoTaskUrl(config, taskId, true)"));
-  const videoPolling = sectionBetween(html, "async function waitForVideoTask", "function getJbbVideoTaskUrl");
+  assert.ok(videoDownload.indexOf("profile.downloadPriority") < videoDownload.indexOf("getA6apiVideoTaskUrl(config, taskId, true)"));
+  const videoPolling = sectionBetween(html, "async function waitForVideoTask", "function getA6apiVideoTaskUrl");
   assert.match(videoPolling, /!profile\.requireVideoUrlOnComplete \|\| extractVideoFallbackUrl\(payload\)/);
   assert.match(videoPolling, /Number\(profile\.pollIntervalMs \|\| 4000\)/);
   assert.match(videoPolling, /"failure"/);
   assert.match(videoPolling, /"expired"/);
   assert.match(videoPolling, /const maxWaitMinutes = Math\.max\(1, Math\.round\(maxWaitMs \/ 60000\)\)/);
-  assert.match(html, /videoTransport: config\.mediaType === "video" \? getJbbVideoTransport\(config\) : ""/);
+  assert.match(html, /videoTransport: config\.mediaType === "video" \? getA6apiVideoTransport\(config\) : ""/);
 
   // Prompt, reference image, generator, and result titles share the same double-click/F2 rename path.
   assert.match(html, /titleCustomized: Boolean\(item\.titleCustomized\)/);
@@ -486,7 +486,7 @@ async function main() {
   assert.match(missingCheck, /if \(!state\.storageReady \|\| !source\) return false/);
   assert.match(missingCheck, /availableRecordIds\.has\(recordId\)\) return false/);
   assert.match(missingCheck, /state\.outputDirectoryHandle\.getFileHandle\(outputFile\)/);
-  assert.match(missingCheck, /window\.jbb\.storage\.readBinary\(\{/);
+  assert.match(missingCheck, /window\.a6api\.storage\.readBinary\(\{/);
   assert.match(missingCheck, /if \(stored\?\.data\) return false/);
   const missingPrune = sectionBetween(html, "async function pruneMissingCanvasImageReferences()", "function removeCanvasImageRecords(recordIds)");
   assert.match(missingPrune, /if \(!state\.storageReady \|\| !state\.outputDirectoryHandle \|\| !state\.dataDirectoryHandle\) return 0/);

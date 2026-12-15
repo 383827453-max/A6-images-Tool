@@ -5,7 +5,7 @@ const fs = require("node:fs/promises");
 const { inspectLegacyImport, importLegacyHistory } = require("../electron/legacy-import.cjs");
 
 async function main() {
-  const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "jbb-legacy-import-"));
+  const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "a6api-legacy-import-"));
   try {
     const legacyRoot = path.join(tempRoot, "legacy");
     const targetRoot = path.join(tempRoot, "target-images");

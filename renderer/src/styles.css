@@ -141,7 +141,7 @@
   .tool-item { min-height: 50px; font-size: 12px; }
 }
 
-/* JBBimg connection settings dialog */
+/* A6img connection settings dialog */
 .settings-backdrop { z-index: 40; padding: 28px; background: rgba(25, 37, 52, .42); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
 .connection-settings-modal { display: flex; width: min(760px, calc(100vw - 56px)); max-height: calc(100vh - 56px); flex-direction: column; padding: 0; overflow: hidden; border-radius: 14px; box-shadow: 0 28px 90px rgba(16, 24, 40, .28); }
 .connection-settings-head { display: flex; min-height: 78px; flex: 0 0 auto; align-items: center; justify-content: space-between; padding: 0 28px; border-bottom: 1px solid var(--line); background: var(--panel); }

@@ -5,7 +5,7 @@ const path = require("node:path");
 const { createRequestLogService } = require("../electron/request-logs.cjs");
 
 async function main() {
-  const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "jbbimg-request-logs-test-"));
+  const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "a6img-request-logs-test-"));
   let clock = Date.parse("2026-08-13T00:00:00.000Z");
   try {
     const logs = createRequestLogService({ dataRoot: tempRoot, now: () => clock });
