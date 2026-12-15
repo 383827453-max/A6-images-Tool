@@ -44536,6 +44536,10 @@ Write-Host 'A6api站 inspiration sync protocol removed.'
           invalidateModelLatency();
         }
         state.configIssue = "";
+        elements.modelStatus.textContent = "";
+        elements.modelStatus.dataset.kind = "idle";
+        elements.modelStatus.hidden = true;
+        elements.modelStatus.removeAttribute("title");
         updateConfigStatus();
         if (control === elements.modelInput || control === elements.baseUrl) updateDynamicControls();
         if ([elements.baseUrl, elements.apiKey, elements.assistantApiKey, elements.videoApiKey].includes(control)) {
